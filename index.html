@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Převodník měn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hlavní kontejner aplikace -->
+    <div class="converter-container">
+        <h1 class="title">💱 Převodník měn</h1>
+        
+        <!-- Formulář pro převod měn -->
+        <form id="currencyForm">
+            <!-- Vstupní částka -->
+            <div class="form-group">
+                <label for="amount">Částka:</label>
+                <input type="number" id="amount" placeholder="Zadejte částku" min="0" step="1" required>
+            </div>
+
+            <!-- Výběr zdrojové měny -->
+            <div class="form-group">
+                <label for="fromCurrency">Z měny:</label>
+                <select id="fromCurrency" required>
+                    <option value="">Vyberte měnu</option>
+                    <option value="CZK">CZK - Česká koruna</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="USD">USD - Americký dolar</option>
+                    <option value="GBP">GBP - Britská libra</option>
+                    <option value="JPY">JPY - Japonský jen</option>
+                    <option value="CHF">CHF - Švýcarský frank</option>
+                    <option value="PLN">PLN - Polský zlotý</option>
+                    <option value="HUF">HUF - Maďarský forint</option>
+                </select>
+            </div>
+
+            <!-- Výběr cílové měny -->
+            <div class="form-group">
+                <label for="toCurrency">Na měnu:</label>
+                <select id="toCurrency" required>
+                    <option value="">Vyberte měnu</option>
+                    <option value="CZK">CZK - Česká koruna</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="USD">USD - Americký dolar</option>
+                    <option value="GBP">GBP - Britská libra</option>
+                    <option value="JPY">JPY - Japonský jen</option>
+                    <option value="CHF">CHF - Švýcarský frank</option>
+                    <option value="PLN">PLN - Polský zlotý</option>
+                    <option value="HUF">HUF - Maďarský forint</option>
+                </select>
+            </div>
+
+            <!-- Tlačítko pro spuštění převodu -->
+            <button type="submit" class="convert-button">
+                <span id="buttonText">Převést měnu</span>
+            </button>
+        </form>
+
+        <!-- Kontejner pro zobrazení výsledku -->
+        <div id="result" class="result"></div>
+        
+        <!-- Kontejner pro zobrazení informací o směnném kurzu -->
+        <div id="exchangeRateInfo" class="exchange-rate-info" style="display: none;"></div>
+        
+        <!-- Kontejner pro zobrazení chybových zpráv -->
+        <div id="error" class="error"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
